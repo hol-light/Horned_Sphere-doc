@@ -39,12 +39,12 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=1>WILD_SPHERE_EXISTS</d> = <a s=2>prove</a>
- (<t>`<a s=3>?</a><v>S</v>:<a s=4>real</a>^3-&gt;bool.
-        <v>S</v> <a s=5>homeomorphic</a> <a s=6>sphere</a>(<a s=7>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1) <a s=10>/\</a>
-        <a s=11>~</a><a s=12>simply_connected</a>(<a s=13>outside</a> <v>S</v>) <a s=10>/\</a>
-        <a s=11>~</a>(<a s=3>?</a><v>h</v> <v>h'</v>. <a s=14>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=10>/\</a>
-                 <a s=15>IMAGE</a> <v>h</v> <v>S</v> = <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1))`</t>,
-  <a s=16>EXISTS_TAC</a> <t>`<a s=17>horned</a>`</t> <a s=18>THEN</a> <a s=19>REWRITE_TAC</a>[<a s=20>THEOREM_5_12</a>]);;
+ (<t>`<a s=3>?</a><v>S</v>:<a s=4>real</a>^3-&gt;<a s=5>bool</a>.
+        <v>S</v> <a s=6>homeomorphic</a> <a s=7>sphere</a>(<a s=8>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1) <a s=11>/\</a>
+        <a s=12>~</a><a s=13>simply_connected</a>(<a s=14>outside</a> <v>S</v>) <a s=11>/\</a>
+        <a s=12>~</a>(<a s=3>?</a><v>h</v> <v>h'</v>. <a s=15>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=11>/\</a>
+                 <a s=16>IMAGE</a> <v>h</v> <v>S</v> = <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1))`</t>,
+  <a s=17>EXISTS_TAC</a> <t>`<a s=18>horned</a>`</t> <a s=19>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=21>THEOREM_5_12</a>]);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The same for embeddings, as in the textbooks: an embedding f of the       *)</c>
@@ -52,33 +52,33 @@
 <c>(* h(f(x)) = x on the sphere, and wild otherwise.                            *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=21>WILD_EMBEDDING_EXISTS</d> = <a s=2>prove</a>
+<k>let</k> <d s=22>WILD_EMBEDDING_EXISTS</d> = <a s=2>prove</a>
  (<t>`<a s=3>?</a><v>f</v>:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3.
-        <v>f</v> <a s=22>continuous_on</a> <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1) <a s=10>/\</a>
-        (<a s=23>!</a><v>x</v> <v>y</v>. <v>x</v> <a s=24>IN</a> <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1) <a s=10>/\</a> <v>y</v> <a s=24>IN</a> <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1) <a s=10>/\</a> <v>f</v> <v>x</v> = <v>f</v> <v>y</v>
-               <a s=25>==&gt;</a> <v>x</v> = <v>y</v>) <a s=10>/\</a>
-        <a s=11>~</a><a s=12>simply_connected</a>(<a s=13>outside</a>(<a s=15>IMAGE</a> <v>f</v> (<a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1)))) <a s=10>/\</a>
-        <a s=11>~</a>(<a s=3>?</a><v>h</v> <v>h'</v>. <a s=14>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=10>/\</a>
-                 <a s=23>!</a><v>x</v>. <v>x</v> <a s=24>IN</a> <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1) <a s=25>==&gt;</a> <v>h</v>(<v>f</v> <v>x</v>) = <v>x</v>)`</t>,
-  <a s=26>MP_TAC</a> <a s=20>THEOREM_5_12</a> <a s=18>THEN</a> <a s=19>REWRITE_TAC</a>[<a s=27>homeomorphic</a>; <a s=28>homeomorphism</a>] <a s=18>THEN</a>
-  <a s=29>DISCH_THEN</a>(<a s=30>CONJUNCTS_THEN2</a> (<a s=31>K</a> <a s=32>ALL_TAC</a>) <a s=26>MP_TAC</a>) <a s=18>THEN</a>
-  <a s=29>DISCH_THEN</a>(<a s=30>CONJUNCTS_THEN2</a>
-   (<a s=33>X_CHOOSE_THEN</a> <t>`g:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t> (<a s=33>X_CHOOSE_THEN</a> <t>`f:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>
-     <a s=34>STRIP_ASSUME_TAC</a>)) <a s=26>MP_TAC</a>) <a s=18>THEN</a>
-  <a s=35>STRIP_TAC</a> <a s=18>THEN</a> <a s=16>EXISTS_TAC</a> <t>`f:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t> <a s=18>THEN</a> <a s=36>ASM_REWRITE_TAC</a>[] <a s=18>THEN</a>
-  <a s=37>CONJ_TAC</a> <a s=38>THENL</a> [<a s=39>ASM_MESON_TAC</a>[]; <a s=32>ALL_TAC</a>] <a s=18>THEN</a>
-  <a s=19>REWRITE_TAC</a>[<a s=40>NOT_EXISTS_THM</a>] <a s=18>THEN</a>
-  <a s=41>MAP_EVERY</a> <a s=42>X_GEN_TAC</a> [<t>`h:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>; <t>`h':<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>] <a s=18>THEN</a>
-  <a s=35>STRIP_TAC</a> <a s=18>THEN</a> <a s=43>FIRST_X_ASSUM</a>(<a s=26>MP_TAC</a> <a s=44>o</a> <a s=45>SPECL</a>
-   [<t>`h:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>; <t>`h':<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>] <a s=44>o</a>
-   <a s=46>REWRITE_RULE</a>[<a s=40>NOT_EXISTS_THM</a>]) <a s=18>THEN</a>
-  <a s=36>ASM_REWRITE_TAC</a>[] <a s=18>THEN</a>
-  <a s=43>FIRST_X_ASSUM</a>(<k>fun</k> th -&gt;
-    <a s=47>GEN_REWRITE_TAC</a> (<a s=48>LAND_CONV</a> <a s=44>o</a> <a s=49>RAND_CONV</a>) [<a s=50>SYM</a> <a href="#L48">th</a>]) <a s=18>THEN</a>
-  <a s=19>REWRITE_TAC</a>[<a s=51>GSYM</a> <a s=52>IMAGE_o</a>] <a s=18>THEN</a> <a s=53>MATCH_MP_TAC</a> <a s=54>EQ_TRANS</a> <a s=18>THEN</a>
-  <a s=16>EXISTS_TAC</a> <t>`<a s=15>IMAGE</a> (\<v>x</v>:<a s=4>real</a>^3. <v>x</v>) (<a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1))`</t> <a s=18>THEN</a>
-  <a s=37>CONJ_TAC</a> <a s=38>THENL</a> [<a s=53>MATCH_MP_TAC</a> <a s=55>IMAGE_EQ</a> <a s=18>THEN</a> <a s=36>ASM_REWRITE_TAC</a>[<a s=56>o_THM</a>];
-                  <a s=19>REWRITE_TAC</a>[<a s=57>IMAGE_ID</a>]]);;
+        <v>f</v> <a s=23>continuous_on</a> <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1) <a s=11>/\</a>
+        (<a s=24>!</a><v>x</v> <v>y</v>. <v>x</v> <a s=25>IN</a> <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1) <a s=11>/\</a> <v>y</v> <a s=25>IN</a> <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1) <a s=11>/\</a> <v>f</v> <v>x</v> = <v>f</v> <v>y</v>
+               <a s=26>==&gt;</a> <v>x</v> = <v>y</v>) <a s=11>/\</a>
+        <a s=12>~</a><a s=13>simply_connected</a>(<a s=14>outside</a>(<a s=16>IMAGE</a> <v>f</v> (<a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1)))) <a s=11>/\</a>
+        <a s=12>~</a>(<a s=3>?</a><v>h</v> <v>h'</v>. <a s=15>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=11>/\</a>
+                 <a s=24>!</a><v>x</v>. <v>x</v> <a s=25>IN</a> <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1) <a s=26>==&gt;</a> <v>h</v>(<v>f</v> <v>x</v>) = <v>x</v>)`</t>,
+  <a s=27>MP_TAC</a> <a s=21>THEOREM_5_12</a> <a s=19>THEN</a> <a s=20>REWRITE_TAC</a>[<a s=28>homeomorphic</a>; <a s=29>homeomorphism</a>] <a s=19>THEN</a>
+  <a s=30>DISCH_THEN</a>(<a s=31>CONJUNCTS_THEN2</a> (<a s=32>K</a> <a s=33>ALL_TAC</a>) <a s=27>MP_TAC</a>) <a s=19>THEN</a>
+  <a s=30>DISCH_THEN</a>(<a s=31>CONJUNCTS_THEN2</a>
+   (<a s=34>X_CHOOSE_THEN</a> <t>`g:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t> (<a s=34>X_CHOOSE_THEN</a> <t>`f:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>
+     <a s=35>STRIP_ASSUME_TAC</a>)) <a s=27>MP_TAC</a>) <a s=19>THEN</a>
+  <a s=36>STRIP_TAC</a> <a s=19>THEN</a> <a s=17>EXISTS_TAC</a> <t>`f:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t> <a s=19>THEN</a> <a s=37>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=38>CONJ_TAC</a> <a s=39>THENL</a> [<a s=40>ASM_MESON_TAC</a>[]; <a s=33>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=41>NOT_EXISTS_THM</a>] <a s=19>THEN</a>
+  <a s=42>MAP_EVERY</a> <a s=43>X_GEN_TAC</a> [<t>`h:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>; <t>`h':<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>] <a s=19>THEN</a>
+  <a s=36>STRIP_TAC</a> <a s=19>THEN</a> <a s=44>FIRST_X_ASSUM</a>(<a s=27>MP_TAC</a> <a s=45>o</a> <a s=46>SPECL</a>
+   [<t>`h:<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>; <t>`h':<a s=4>real</a>^3-&gt;<a s=4>real</a>^3`</t>] <a s=45>o</a>
+   <a s=47>REWRITE_RULE</a>[<a s=41>NOT_EXISTS_THM</a>]) <a s=19>THEN</a>
+  <a s=37>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=44>FIRST_X_ASSUM</a>(<k>fun</k> th -&gt;
+    <a s=48>GEN_REWRITE_TAC</a> (<a s=49>LAND_CONV</a> <a s=45>o</a> <a s=50>RAND_CONV</a>) [<a s=51>SYM</a> <a href="#L48">th</a>]) <a s=19>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=52>GSYM</a> <a s=53>IMAGE_o</a>] <a s=19>THEN</a> <a s=54>MATCH_MP_TAC</a> <a s=55>EQ_TRANS</a> <a s=19>THEN</a>
+  <a s=17>EXISTS_TAC</a> <t>`<a s=16>IMAGE</a> (\<v>x</v>:<a s=4>real</a>^3. <v>x</v>) (<a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1))`</t> <a s=19>THEN</a>
+  <a s=38>CONJ_TAC</a> <a s=39>THENL</a> [<a s=54>MATCH_MP_TAC</a> <a s=56>IMAGE_EQ</a> <a s=19>THEN</a> <a s=37>ASM_REWRITE_TAC</a>[<a s=57>o_THM</a>];
+                  <a s=20>REWRITE_TAC</a>[<a s=58>IMAGE_ID</a>]]);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The two negative properties are not vacuous: the round sphere has         *)</c>
@@ -86,17 +86,17 @@
 <c>(* R^3 takes it onto itself.                                                 *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=58>ROUND_SPHERE_TAME</d> = <a s=2>prove</a>
- (<t>`<a s=12>simply_connected</a>(<a s=13>outside</a>(<a s=6>sphere</a>(<a s=7>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1))) <a s=10>/\</a>
-   <a s=3>?</a><v>h</v> <v>h'</v>. <a s=14>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=10>/\</a>
-          <a s=15>IMAGE</a> <v>h</v> (<a s=6>sphere</a>(<a s=7>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)) = <a s=6>sphere</a>(<a s=7>vec</a> 0,<m c=0>&amp;</m>1)`</t>,
-  <a s=37>CONJ_TAC</a> <a s=38>THENL</a>
-   [<a s=59>SUBGOAL_THEN</a> <t>`<a s=13>outside</a>(<a s=6>sphere</a>(<a s=7>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)) = {x | <m c=0>&amp;</m>1 <m c=1>&lt;</m> <a s=63>norm</a> x}`</t>
-     (<k>fun</k> th -&gt; <a s=19>REWRITE_TAC</a>[<a href="#L67">th</a>; <a s=64>OUTER_SIMPLY_CONNECTED</a>]) <a s=18>THEN</a>
-    <a s=19>REWRITE_TAC</a>[<a s=65>OUTSIDE_SPHERE</a>; <a s=66>EXTENSION</a>; <a s=67>IN_DIFF</a>; <a s=68>IN_UNIV</a>; <a s=69>IN_CBALL_0</a>;
-                <a s=70>IN_ELIM_THM</a>; <a s=71>REAL_NOT_LE</a>];
-    <a s=41>MAP_EVERY</a> <a s=16>EXISTS_TAC</a> [<t>`\<v>x</v>:<a s=4>real</a>^3. <v>x</v>`</t>; <t>`\<v>x</v>:<a s=4>real</a>^3. <v>x</v>`</t>] <a s=18>THEN</a>
-    <a s=19>REWRITE_TAC</a>[<a s=72>HOMEOMORPHISM_ID</a>; <a s=57>IMAGE_ID</a>]]);;
+<k>let</k> <d s=59>ROUND_SPHERE_TAME</d> = <a s=2>prove</a>
+ (<t>`<a s=13>simply_connected</a>(<a s=14>outside</a>(<a s=7>sphere</a>(<a s=8>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1))) <a s=11>/\</a>
+   <a s=3>?</a><v>h</v> <v>h'</v>. <a s=15>homeomorphism</a> ((:<a s=4>real</a>^3),(:<a s=4>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=11>/\</a>
+          <a s=16>IMAGE</a> <v>h</v> (<a s=7>sphere</a>(<a s=8>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)) = <a s=7>sphere</a>(<a s=8>vec</a> 0,<m c=0>&amp;</m>1)`</t>,
+  <a s=38>CONJ_TAC</a> <a s=39>THENL</a>
+   [<a s=60>SUBGOAL_THEN</a> <t>`<a s=14>outside</a>(<a s=7>sphere</a>(<a s=8>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)) = {x | <m c=0>&amp;</m>1 <m c=1>&lt;</m> <a s=64>norm</a> x}`</t>
+     (<k>fun</k> th -&gt; <a s=20>REWRITE_TAC</a>[<a href="#L67">th</a>; <a s=65>OUTER_SIMPLY_CONNECTED</a>]) <a s=19>THEN</a>
+    <a s=20>REWRITE_TAC</a>[<a s=66>OUTSIDE_SPHERE</a>; <a s=67>EXTENSION</a>; <a s=68>IN_DIFF</a>; <a s=69>IN_UNIV</a>; <a s=70>IN_CBALL_0</a>;
+                <a s=71>IN_ELIM_THM</a>; <a s=72>REAL_NOT_LE</a>];
+    <a s=42>MAP_EVERY</a> <a s=17>EXISTS_TAC</a> [<t>`\<v>x</v>:<a s=4>real</a>^3. <v>x</v>`</t>; <t>`\<v>x</v>:<a s=4>real</a>^3. <v>x</v>`</t>] <a s=19>THEN</a>
+    <a s=20>REWRITE_TAC</a>[<a s=73>HOMEOMORPHISM_ID</a>; <a s=58>IMAGE_ID</a>]]);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The outside of the horned sphere is not simply connected because of a     *)</c>
@@ -105,27 +105,27 @@
 <c>(* not trivial.                                                              *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=73>HORNED_OUTSIDE_PATH_CONNECTED</d> = <a s=2>prove</a>
- (<t>`<a s=11>~</a>(<a s=13>outside</a> <a s=17>horned</a> = {}) <a s=10>/\</a> <a s=74>path_connected</a>(<a s=13>outside</a> <a s=17>horned</a>)`</t>,
-  <a s=59>SUBGOAL_THEN</a> <t>`<a s=75>compact</a>(<a s=17>horned</a>:<a s=4>real</a>^3-&gt;bool)`</t> <a s=76>ASSUME_TAC</a> <a s=38>THENL</a>
-   [<a s=26>MP_TAC</a>(<a s=77>ISPECL</a> [<t>`<a s=17>horned</a>:<a s=4>real</a>^3-&gt;bool`</t>; <t>`<a s=6>sphere</a>(<a s=7>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)`</t>]
-      <a s=78>HOMEOMORPHIC_COMPACTNESS</a>) <a s=18>THEN</a>
-    <a s=19>REWRITE_TAC</a>[<a s=20>THEOREM_5_12</a>; <a s=79>COMPACT_SPHERE</a>];
-    <a s=32>ALL_TAC</a>] <a s=18>THEN</a>
-  <a s=80>ASM_SIMP_TAC</a>[<a s=81>OUTSIDE_BOUNDED_NONEMPTY</a>; <a s=82>COMPACT_IMP_BOUNDED</a>] <a s=18>THEN</a>
-  <a s=53>MATCH_MP_TAC</a> <a s=83>CONNECTED_OPEN_PATH_CONNECTED</a> <a s=18>THEN</a>
-  <a s=80>ASM_SIMP_TAC</a>[<a s=84>OPEN_OUTSIDE</a>; <a s=85>COMPACT_IMP_CLOSED</a>; <a s=86>CONNECTED_OUTSIDE</a>;
-               <a s=82>COMPACT_IMP_BOUNDED</a>; <a s=87>DIMINDEX_3</a>; <a s=88>ARITH</a>]);;
+<k>let</k> <d s=74>HORNED_OUTSIDE_PATH_CONNECTED</d> = <a s=2>prove</a>
+ (<t>`<a s=12>~</a>(<a s=14>outside</a> <a s=18>horned</a> = {}) <a s=11>/\</a> <a s=75>path_connected</a>(<a s=14>outside</a> <a s=18>horned</a>)`</t>,
+  <a s=60>SUBGOAL_THEN</a> <t>`<a s=76>compact</a>(<a s=18>horned</a>:<a s=4>real</a>^3-&gt;<a s=5>bool</a>)`</t> <a s=77>ASSUME_TAC</a> <a s=39>THENL</a>
+   [<a s=27>MP_TAC</a>(<a s=78>ISPECL</a> [<t>`<a s=18>horned</a>:<a s=4>real</a>^3-&gt;<a s=5>bool</a>`</t>; <t>`<a s=7>sphere</a>(<a s=8>vec</a> 0:<a s=4>real</a>^3,<m c=0>&amp;</m>1)`</t>]
+      <a s=79>HOMEOMORPHIC_COMPACTNESS</a>) <a s=19>THEN</a>
+    <a s=20>REWRITE_TAC</a>[<a s=21>THEOREM_5_12</a>; <a s=80>COMPACT_SPHERE</a>];
+    <a s=33>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=81>ASM_SIMP_TAC</a>[<a s=82>OUTSIDE_BOUNDED_NONEMPTY</a>; <a s=83>COMPACT_IMP_BOUNDED</a>] <a s=19>THEN</a>
+  <a s=54>MATCH_MP_TAC</a> <a s=84>CONNECTED_OPEN_PATH_CONNECTED</a> <a s=19>THEN</a>
+  <a s=81>ASM_SIMP_TAC</a>[<a s=85>OPEN_OUTSIDE</a>; <a s=86>COMPACT_IMP_CLOSED</a>; <a s=87>CONNECTED_OUTSIDE</a>;
+               <a s=83>COMPACT_IMP_BOUNDED</a>; <a s=88>DIMINDEX_3</a>; <a s=89>ARITH</a>]);;
 
-<k>let</k> <d s=89>HORNED_OUTSIDE_LOOP</d> = <a s=2>prove</a>
- (<t>`<a s=3>?</a><v>p</v>. <a s=90>path</a> <v>p</v> <a s=10>/\</a> <a s=91>path_image</a> <v>p</v> <a s=92>SUBSET</a> <a s=13>outside</a> <a s=17>horned</a> <a s=10>/\</a>
-       <a s=93>pathfinish</a> <v>p</v> = <a s=94>pathstart</a> <v>p</v> <a s=10>/\</a>
-       <a s=11>~</a><a s=95>homotopic_paths</a> (<a s=13>outside</a> <a s=17>horned</a>) <v>p</v>
-                        (<a s=96>linepath</a>(<a s=94>pathstart</a> <v>p</v>,<a s=94>pathstart</a> <v>p</v>))`</t>,
-  <a s=26>MP_TAC</a> <a s=20>THEOREM_5_12</a> <a s=18>THEN</a>
-  <a s=19>REWRITE_TAC</a>[<a s=97>SIMPLY_CONNECTED_EQ_CONTRACTIBLE_PATH</a>;
-              <a s=73>HORNED_OUTSIDE_PATH_CONNECTED</a>] <a s=18>THEN</a>
-  <a s=98>MESON_TAC</a>[]);;
+<k>let</k> <d s=90>HORNED_OUTSIDE_LOOP</d> = <a s=2>prove</a>
+ (<t>`<a s=3>?</a><v>p</v>. <a s=91>path</a> <v>p</v> <a s=11>/\</a> <a s=92>path_image</a> <v>p</v> <a s=93>SUBSET</a> <a s=14>outside</a> <a s=18>horned</a> <a s=11>/\</a>
+       <a s=94>pathfinish</a> <v>p</v> = <a s=95>pathstart</a> <v>p</v> <a s=11>/\</a>
+       <a s=12>~</a><a s=96>homotopic_paths</a> (<a s=14>outside</a> <a s=18>horned</a>) <v>p</v>
+                        (<a s=97>linepath</a>(<a s=95>pathstart</a> <v>p</v>,<a s=95>pathstart</a> <v>p</v>))`</t>,
+  <a s=27>MP_TAC</a> <a s=21>THEOREM_5_12</a> <a s=19>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=98>SIMPLY_CONNECTED_EQ_CONTRACTIBLE_PATH</a>;
+              <a s=74>HORNED_OUTSIDE_PATH_CONNECTED</a>] <a s=19>THEN</a>
+  <a s=99>MESON_TAC</a>[]);;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The example is explicit (Section 6.2 of the blueprint): every definition  *)</c>
@@ -137,36 +137,36 @@
 <c>(* development start with supnorm, the first one in src/s1-standard.ml.      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=99>horned_development_definitions</d> () =
+<k>let</k> <d s=100>horned_development_definitions</d> () =
   <k>let</k> <k>rec</k> newer ths =
     <k>match</k> <a href="#L113">ths</a> <k>with</k>
       [] -&gt; failwith <g>"horned_development_definitions"</g>
-    | th::oths -&gt; <k>if</k> fst(<a s=100>dest_const</a>(<a s=101>lhs</a>(<a s=102>concl</a> <a href="#L116">th</a>))) = <g>"supnorm"</g> <k>then</k> [<a href="#L116">th</a>]
+    | th::oths -&gt; <k>if</k> fst(<a s=101>dest_const</a>(<a s=102>lhs</a>(<a s=103>concl</a> <a href="#L116">th</a>))) = <g>"supnorm"</g> <k>then</k> [<a href="#L116">th</a>]
                   <k>else</k> <a href="#L116">th</a>::<a href="#L113">newer</a> <a href="#L116">oths</a> <k>in</k>
-  <a href="#L113">newer</a> (<a s=103>definitions</a>());;
+  <a href="#L113">newer</a> (<a s=104>definitions</a>());;
 
-<k>let</k> <d s=104>horned_constants</d> tm =
-  <a s=105>setify</a> (<a s=106>map</a> (fst <a s=44>o</a> <a s=100>dest_const</a>) (<a s=107>find_terms</a> <a s=108>is_const</a> <a href="#L120">tm</a>));;
+<k>let</k> <d s=105>horned_constants</d> tm =
+  <a s=106>setify</a> (<a s=107>map</a> (fst <a s=45>o</a> <a s=101>dest_const</a>) (<a s=108>find_terms</a> <a s=109>is_const</a> <a href="#L120">tm</a>));;
 
-<k>let</k> <d s=109>horned_dependencies</d> tm =
-  <k>let</k> devdefs = <a s=99>horned_development_definitions</a>() <k>in</k>
-  <k>let</k> defs = <a s=106>map</a> (<k>fun</k> th -&gt; fst(<a s=100>dest_const</a>(<a s=101>lhs</a>(<a s=102>concl</a> <a href="#L125">th</a>))),<a href="#L125">th</a>) <a href="#L124">devdefs</a> <k>in</k>
+<k>let</k> <d s=110>horned_dependencies</d> tm =
+  <k>let</k> devdefs = <a s=100>horned_development_definitions</a>() <k>in</k>
+  <k>let</k> defs = <a s=107>map</a> (<k>fun</k> th -&gt; fst(<a s=101>dest_const</a>(<a s=102>lhs</a>(<a s=103>concl</a> <a href="#L125">th</a>))),<a href="#L125">th</a>) <a href="#L124">devdefs</a> <k>in</k>
   <k>let</k> <k>rec</k> close seen cs =
     <k>match</k> <a href="#L126">cs</a> <k>with</k>
       [] -&gt; <a href="#L126">seen</a>
     | c::ocs -&gt;
-        <k>if</k> <a s=110>mem</a> <a href="#L129">c</a> <a href="#L126">seen</a> <k>then</k> <a href="#L126">close</a> <a href="#L126">seen</a> <a href="#L129">ocs</a> <k>else</k>
-        <k>try</k> <k>let</k> th = <a s=111>assoc</a> <a href="#L129">c</a> <a href="#L125">defs</a> <k>in</k>
-            <a href="#L126">close</a> (<a href="#L129">c</a>::<a href="#L126">seen</a>) (<a s=104>horned_constants</a>(<a s=112>rhs</a>(<a s=102>concl</a> <a href="#L131">th</a>)) @ <a href="#L129">ocs</a>)
+        <k>if</k> <a s=111>mem</a> <a href="#L129">c</a> <a href="#L126">seen</a> <k>then</k> <a href="#L126">close</a> <a href="#L126">seen</a> <a href="#L129">ocs</a> <k>else</k>
+        <k>try</k> <k>let</k> th = <a s=112>assoc</a> <a href="#L129">c</a> <a href="#L125">defs</a> <k>in</k>
+            <a href="#L126">close</a> (<a href="#L129">c</a>::<a href="#L126">seen</a>) (<a s=105>horned_constants</a>(<a s=113>rhs</a>(<a s=103>concl</a> <a href="#L131">th</a>)) @ <a href="#L129">ocs</a>)
         <k>with</k> Failure _ -&gt; <a href="#L126">close</a> <a href="#L126">seen</a> ocs <k>in</k>
-  <k>let</k> deps = <a href="#L126">close</a> [] (<a s=104>horned_constants</a> <a href="#L123">tm</a>) <k>in</k>
-  <a s=113>filter</a> (<k>fun</k> th -&gt; <a s=110>mem</a> (fst(<a s=100>dest_const</a>(<a s=101>lhs</a>(<a s=102>concl</a> <a href="#L135">th</a>)))) <a href="#L134">deps</a>) <a href="#L124">devdefs</a>;;
+  <k>let</k> deps = <a href="#L126">close</a> [] (<a s=105>horned_constants</a> <a href="#L123">tm</a>) <k>in</k>
+  <a s=114>filter</a> (<k>fun</k> th -&gt; <a s=111>mem</a> (fst(<a s=101>dest_const</a>(<a s=102>lhs</a>(<a s=103>concl</a> <a href="#L135">th</a>)))) <a href="#L134">deps</a>) <a href="#L124">devdefs</a>;;
 
-<k>let</k> <d s=114>horned_uses_choice</d> th = <a s=110>mem</a> <g>"@"</g> (<a s=104>horned_constants</a>(<a s=112>rhs</a>(<a s=102>concl</a> <a href="#L137">th</a>)));;
+<k>let</k> <d s=115>horned_uses_choice</d> th = <a s=111>mem</a> <g>"@"</g> (<a s=105>horned_constants</a>(<a s=113>rhs</a>(<a s=103>concl</a> <a href="#L137">th</a>)));;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[65,"../../hol-light/hol_loader.ml.html"],[1,""],[97,"../../hol-light/tactics.ml.html"],[45,"../../hol-light/bool.ml.html"],[24,"../../hol-light/Multivariate/complex_algebra.ml.html"],[39,"../../hol-light/Multivariate/topology.ml.html"],[41,"../../hol-light/Multivariate/vectors.ml.html"],[70,"../../hol-light/int.ml.html"],[90,"../../hol-light/realax.ml.html"],[36,"../../hol-light/Multivariate/paths.ml.html"],[93,"../../hol-light/sets.ml.html"],[11,"../src/s5-example.ml.html"],[94,"../../hol-light/simp.ml.html"],[73,"../../hol-light/lib.ml.html"],[78,"../../hol-light/meson.ml.html"],[51,"../../hol-light/class.ml.html"],[55,"../../hol-light/equal.ml.html"],[99,"../../hol-light/theorems.ml.html"],[100,"../../hol-light/trivia.ml.html"],[42,"../../hol-light/arith.ml.html"],[9,"../src/s3-hooked.ml.html"],[88,"../../hol-light/real.ml.html"],[50,"../../hol-light/cart.ml.html"],[47,"../../hol-light/calc_num.ml.html"],[57,"../../hol-light/fusion.ml.html"],[43,"../../hol-light/basics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,13,0],[2,907,115],[3,326,71],[4,1556,379],[5,15833,2550],[5,449,2521],[6,87,1241],[7,87,568],[8,397,242],[3,98,68],[3,429,74],[9,19005,1089],[9,15178,1086],[5,15826,2549],[10,145,698],[2,474,64],[11,2898,187],[2,134,8],[12,666,55],[11,2903,156],[1,27,1],[5,6521,2543],[3,244,70],[10,39,680],[3,159,69],[2,446,58],[5,15832,1503],[5,15825,1502],[2,639,79],[2,620,75],[13,22,4],[2,177,14],[2,642,80],[2,671,85],[2,688,89],[12,675,59],[2,538,67],[2,134,9],[14,979,70],[15,233,27],[2,192,19],[2,472,62],[2,698,91],[13,28,7],[3,263,32],[12,644,46],[12,662,53],[16,145,23],[16,139,22],[16,66,7],[16,373,43],[10,987,184],[2,582,73],[17,33,4],[10,1067,199],[18,24,2],[10,979,182],[1,61,2],[2,705,92],[7,78,565],[8,1767,256],[19,278,274],[6,411,1243],[20,2085,54],[9,15770,663],[10,45,1],[10,198,35],[10,178,30],[5,459,74],[10,63,4],[21,155,26],[5,15888,1510],[1,80,3],[9,2577,1084],[5,5297,2539],[2,249,32],[3,294,36],[5,16940,1593],[5,6040,720],[12,738,76],[9,15925,680],[5,5321,639],[9,10683,475],[9,15795,665],[5,5314,638],[9,15344,629],[22,446,70],[23,196,17],[1,92,4],[9,17,1071],[9,26,1074],[10,117,692],[9,23,1073],[9,20,1072],[9,17280,1087],[9,1973,1081],[9,19098,785],[14,981,71],[1,112,5],[24,282,29],[16,24,1],[24,492,52],[24,587,66],[1,120,6],[13,367,64],[13,48,12],[25,267,28],[24,247,21],[1,123,7],[13,274,48],[13,298,56],[16,26,2],[13,215,38],[1,137,8]];window.HOLDOC_SETS=[[8,9],[60,61,62]];</script>
+<script>window.HOLDOC_FILES=[[65,"../../hol-light/hol_loader.ml.html"],[1,""],[97,"../../hol-light/tactics.ml.html"],[45,"../../hol-light/bool.ml.html"],[90,"../../hol-light/realax.ml.html"],[57,"../../hol-light/fusion.ml.html"],[39,"../../hol-light/Multivariate/topology.ml.html"],[41,"../../hol-light/Multivariate/vectors.ml.html"],[70,"../../hol-light/int.ml.html"],[36,"../../hol-light/Multivariate/paths.ml.html"],[93,"../../hol-light/sets.ml.html"],[11,"../src/s5-example.ml.html"],[94,"../../hol-light/simp.ml.html"],[73,"../../hol-light/lib.ml.html"],[78,"../../hol-light/meson.ml.html"],[51,"../../hol-light/class.ml.html"],[55,"../../hol-light/equal.ml.html"],[99,"../../hol-light/theorems.ml.html"],[100,"../../hol-light/trivia.ml.html"],[42,"../../hol-light/arith.ml.html"],[9,"../src/s3-hooked.ml.html"],[88,"../../hol-light/real.ml.html"],[50,"../../hol-light/cart.ml.html"],[47,"../../hol-light/calc_num.ml.html"],[43,"../../hol-light/basics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,13,0],[2,907,115],[3,326,71],[4,1694,266],[5,114,75],[6,15833,2550],[6,449,2521],[7,87,1241],[8,87,568],[4,397,242],[3,98,68],[3,429,74],[9,19005,1089],[9,15178,1086],[6,15826,2549],[10,145,698],[2,474,64],[11,2898,187],[2,134,8],[12,666,55],[11,2903,156],[1,27,1],[6,6521,2543],[3,244,70],[10,39,680],[3,159,69],[2,446,58],[6,15832,1503],[6,15825,1502],[2,639,79],[2,620,75],[13,22,4],[2,177,14],[2,642,80],[2,671,85],[2,688,89],[12,675,59],[2,538,67],[2,134,9],[14,979,70],[15,233,27],[2,192,19],[2,472,62],[2,698,91],[13,28,7],[3,263,32],[12,644,46],[12,662,53],[16,145,23],[16,139,22],[16,66,7],[16,373,43],[10,987,184],[2,582,73],[17,33,4],[10,1067,199],[18,24,2],[10,979,182],[1,61,2],[2,705,92],[8,78,565],[4,1767,256],[19,278,274],[7,411,1243],[20,2085,54],[9,15770,663],[10,45,1],[10,198,35],[10,178,30],[6,459,74],[10,63,4],[21,155,26],[6,15888,1510],[1,80,3],[9,2577,1084],[6,5297,2539],[2,249,32],[3,294,36],[6,16940,1593],[6,6040,720],[12,738,76],[9,15925,680],[6,5321,639],[9,10683,475],[9,15795,665],[6,5314,638],[9,15344,629],[22,446,70],[23,196,17],[1,92,4],[9,17,1071],[9,26,1074],[10,117,692],[9,23,1073],[9,20,1072],[9,17280,1087],[9,1973,1081],[9,19098,785],[14,981,71],[1,112,5],[5,282,29],[16,24,1],[5,492,52],[5,587,66],[1,120,6],[13,367,64],[13,48,12],[24,267,28],[5,247,21],[1,123,7],[13,274,48],[13,298,56],[16,26,2],[13,215,38],[1,137,8]];window.HOLDOC_SETS=[[9,10],[61,62,63]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>
