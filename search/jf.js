@@ -1,0 +1,1 @@
+HOLDOC.shard("jf",[["JFAM","JFAM","theorem","src/src/s1-standard.ml.html#L2119","src/s1-standard.ml"],["jfam","jfam","definition","src/src/s1-standard.ml.html#L2116","src/s1-standard.ml"],["jfam","jfam","constant","src/src/s1-standard.ml.html#L2117","src/s1-standard.ml"]]);

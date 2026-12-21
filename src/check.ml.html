@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>check.ml — Horned_Sphere</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">Horned_Sphere</a>
+<span class="path">check.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Horned_Sphere/blob/9fde3bbf78c07a9117f415aabe7751c9fc64f030/check.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-value"><a href="#L18" title="horned_check">horned_check</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="make.ml.html">make.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="62"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Load the development and print its main results.  Each theorem below      *)</c>
+<c>(* must have no hypotheses and conclude exactly (up to the names of bound    *)</c>
+<c>(* variables) the statement written out here, and the only axioms must be    *)</c>
+<c>(* HOL Light's three standard ones (ETA_AX, SELECT_AX, INFINITY_AX).         *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>loadt</a> <a href="make.ml.html"><g>"make.ml"</g></a>;;
+
+<a s=1>THEOREM_5_12</a>;;
+<a s=2>THEOREM_2_6</a>;;
+<a s=3>THEOREM_3_10</a>;;
+<a s=4>THEOREM_3_11</a>;;
+<a s=5>THEOREM_3_12</a>;;
+<a s=6>THEOREM_4_3</a>;;
+<a s=7>THEOREM_5_11</a>;;
+
+<k>let</k> <d s=8>horned_check</d> (name,th,stmt) =
+  Printf.printf <g>"%-12s hypotheses %d  conclusion as stated in check.ml: %b\n"</g>
+    <a href="#L18">name</a> (List.length (<a s=9>hyp</a> <a href="#L18">th</a>)) (<a s=10>aconv</a> (<a s=11>concl</a> <a href="#L18">th</a>) <a href="#L18">stmt</a>);;
+
+List.iter <a s=8>horned_check</a>
+ [<g>"THEOREM_5_12"</g>, <a s=1>THEOREM_5_12</a>,
+  <t>`<a s=12>horned</a> = <a s=13>sysphere</a> <a s=14>exA</a> (<a s=15>genP</a> <a s=16>exs</a> <a s=17>exP</a>) <a s=18>/\</a>
+   <a s=12>horned</a> <a s=19>homeomorphic</a> <a s=20>sphere</a>(<a s=21>vec</a> 0:<a s=22>real</a>^3,<m c=0>&amp;</m>1) <a s=18>/\</a>
+   <a s=25>~</a><a s=26>simply_connected</a>(<a s=27>outside</a> <a s=12>horned</a>) <a s=18>/\</a>
+   <a s=25>~</a>(<a s=28>?</a><v>h</v> <v>h'</v>. <a s=29>homeomorphism</a> ((:<a s=22>real</a>^3),(:<a s=22>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=18>/\</a>
+            <a s=30>IMAGE</a> <v>h</v> <a s=12>horned</a> = <a s=20>sphere</a>(<a s=21>vec</a> 0,<m c=0>&amp;</m>1))`</t>;
+  <g>"THEOREM_2_6"</g>, <a s=2>THEOREM_2_6</a>,
+  <t>`<a s=31>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>gA</v> <v>g</v>.
+        <a s=32>system</a> <v>A</v> <v>P</v> <v>C</v> <v>G</v> <a s=18>/\</a> <a s=33>coherent</a> <v>A</v> <v>P</v> <v>C</v> <v>gA</v> <v>g</v>
+        <a s=34>==&gt;</a> (<a s=28>?</a><v>Finv</v>. <a s=29>homeomorphism</a> (<a s=35>stdM</a>,<a s=13>sysphere</a> <v>A</v> <v>P</v>) (<a s=36>paramF</a> <v>G</v> <v>gA</v> <v>g</v>,<v>Finv</v>)) <a s=18>/\</a>
+            <a s=13>sysphere</a> <v>A</v> <v>P</v> <a s=19>homeomorphic</a> <a s=20>sphere</a>(<a s=21>vec</a> 0:<a s=22>real</a>^3,<m c=0>&amp;</m>1) <a s=18>/\</a>
+            <a s=13>sysphere</a> <v>A</v> <v>P</v> = <a s=37>sysS</a> <v>A</v> <v>P</v> <a s=38>UNION</a> <a s=30>IMAGE</a> (<a s=36>paramF</a> <v>G</v> <v>gA</v> <v>g</v>) <a s=39>stdK</a> <a s=18>/\</a>
+            <a s=30>IMAGE</a> (<a s=36>paramF</a> <v>G</v> <v>gA</v> <v>g</v>) <a s=39>stdK</a> <a s=40>INTER</a> <a s=37>sysS</a> <v>A</v> <v>P</v> = {}`</t>;
+  <g>"THEOREM_3_10"</g>, <a s=3>THEOREM_3_10</a>,
+  <t>`<a s=31>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        <a s=41>hooked</a> <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=34>==&gt;</a> <a s=25>~</a><a s=42>nullhomotopic_in</a> ((:<a s=22>real</a>^3) <a s=43>DIFF</a> <a s=13>sysphere</a> <v>A</v> <v>P</v>) <v>gamma</v>`</t>;
+  <g>"THEOREM_3_11"</g>, <a s=4>THEOREM_3_11</a>,
+  <t>`<a s=31>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        <a s=41>hooked</a> <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v> <a s=18>/\</a>
+        <a s=25>~</a>(<a s=30>IMAGE</a> <v>gamma</v> <a s=44>circle</a> <a s=40>INTER</a> <a s=27>outside</a>(<v>A</v> <a s=38>UNION</a> <v>G</v> []) = {})
+        <a s=34>==&gt;</a> <a s=25>~</a><a s=26>simply_connected</a>(<a s=27>outside</a>(<a s=13>sysphere</a> <v>A</v> <v>P</v>))`</t>;
+  <g>"THEOREM_3_12"</g>, <a s=5>THEOREM_3_12</a>,
+  <t>`<a s=31>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        <a s=41>hooked</a> <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=34>==&gt;</a> <a s=25>~</a>(<a s=28>?</a><v>h</v> <v>h'</v>. <a s=29>homeomorphism</a> ((:<a s=22>real</a>^3),(:<a s=22>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=18>/\</a>
+                     <a s=30>IMAGE</a> <v>h</v> (<a s=13>sysphere</a> <v>A</v> <v>P</v>) = <a s=20>sphere</a>(<a s=21>vec</a> 0,<m c=0>&amp;</m>1))`</t>;
+  <g>"THEOREM_4_3"</g>, <a s=6>THEOREM_4_3</a>,
+  <t>`<a s=31>!</a><v>G</v> <v>L</v> <v>D</v> <v>C</v> <v>P</v> <v>A</v> <v>s</v> <v>s'</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        <a s=45>template</a> <v>G</v> <v>L</v> <v>D</v> <v>C</v> <v>P</v> <v>A</v> <v>s</v> <v>s'</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=34>==&gt;</a> <a s=41>hooked</a> <v>A</v> (<a s=15>genP</a> <v>s</v> <v>P</v>) (<a s=46>genC</a> <v>s</v> <v>C</v>) (<a s=47>genG</a> <v>s</v> <v>G</v>) (<a s=48>genL</a> <v>s</v> <v>L</v>) (<a s=49>genD</a> <v>s</v> <v>D</v>)
+                   (<a s=50>gena</a> <v>s'</v> <v>a</v>) (<a s=51>gentheta</a> <v>s'</v> <v>theta</v>) <v>theta0</v> <v>gamma</v>`</t>;
+  <g>"THEOREM_5_11"</g>, <a s=7>THEOREM_5_11</a>,
+  <t>`<a s=45>template</a> <a s=52>exG</a> <a s=53>exL</a> <a s=54>exD</a> <a s=55>exC</a> <a s=17>exP</a> <a s=14>exA</a> <a s=16>exs</a> <a s=56>exsinv</a> <a s=57>exa</a> <a s=58>extheta</a> <a s=59>extheta0</a> <a s=60>exgamma</a>`</t>];;
+
+Printf.printf <g>"AXIOMS_COUNT %d\n"</g> (List.length (<a s=61>axioms</a>()));;
+List.iter
+  (<k>fun</k> <m c=1>th</m> -&gt; print_string (<g>"AXIOM "</g> ^ <a s=75>string_of_term</a> (<a s=11>concl</a> <m c=1>th</m>) ^ <g>"\n"</g>))
+  (<a s=61>axioms</a>());;
+print_string <g>"HORNED_SPHERE_CHECK_DONE\n"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[65,"../hol-light/hol_loader.ml.html"],[11,"src/s5-example.ml.html"],[8,"src/s2-systems.ml.html"],[9,"src/s3-hooked.ml.html"],[10,"src/s4-templates.ml.html"],[3,""],[57,"../hol-light/fusion.ml.html"],[45,"../hol-light/bool.ml.html"],[39,"../hol-light/Multivariate/topology.ml.html"],[41,"../hol-light/Multivariate/vectors.ml.html"],[24,"../hol-light/Multivariate/complex_algebra.ml.html"],[70,"../hol-light/int.ml.html"],[90,"../hol-light/realax.ml.html"],[36,"../hol-light/Multivariate/paths.ml.html"],[93,"../hol-light/sets.ml.html"],[7,"src/s1-standard.ml.html"],[72,"../hol-light/iterate.ml.html"],[40,"../hol-light/Multivariate/transcendentals.ml.html"],[21,"../hol-light/Library/products.ml.html"],[16,"../hol-light/Library/grouptheory.ml.html"],[86,"../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,113,11],[1,2903,156],[2,1599,50],[3,1912,51],[3,2007,52],[3,2150,55],[4,386,25],[1,2875,154],[5,18,0],[6,490,51],[6,669,73],[6,492,52],[1,2898,187],[2,39,53],[1,2010,182],[4,86,36],[1,36,163],[1,207,169],[7,98,68],[8,15833,2550],[8,449,2521],[9,87,1241],[10,1556,379],[11,87,568],[12,397,242],[7,429,74],[13,19005,1089],[13,15178,1086],[7,326,71],[8,15826,2549],[14,145,698],[7,244,70],[2,13,51],[2,379,54],[7,159,69],[15,2607,234],[2,660,55],[2,35,52],[14,91,686],[15,2634,243],[14,97,688],[3,399,62],[15,47,209],[14,103,690],[15,30,206],[4,27,29],[4,83,35],[4,74,32],[4,77,33],[4,80,34],[4,89,37],[4,92,38],[1,24,159],[1,27,160],[1,30,161],[1,33,162],[1,41,164],[1,1107,175],[1,1126,179],[1,2021,185],[1,2026,186],[6,573,63],[16,1992,204],[16,2849,315],[17,2525,311],[17,2533,312],[10,2065,329],[9,1786,248],[9,10490,1214],[8,24230,1971],[8,25162,2035],[18,352,46],[18,667,97],[18,1071,155],[19,1177,141],[20,749,71]];window.HOLDOC_SETS=[[23,24],[62,63,64,65,66,67,68,69,70,71,72,73,74]];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

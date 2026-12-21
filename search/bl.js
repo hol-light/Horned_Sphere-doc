@@ -1,0 +1,1 @@
+HOLDOC.shard("bl",[["BLASCHKE","BLASCHKE","theorem","hol-light/Multivariate/convex.ml.html#L13358","HOL Light: Multivariate/convex.ml"],["BLASCHKE_UNIV","BLASCHKE_UNIV","theorem","hol-light/Multivariate/convex.ml.html#L13376","HOL Light: Multivariate/convex.ml"]]);

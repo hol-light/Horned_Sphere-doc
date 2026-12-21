@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>holtrace/replay.ml — Horned_Sphere</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Horned_Sphere</a>
+<span class="path">holtrace/replay.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Horned_Sphere/blob/9fde3bbf78c07a9117f415aabe7751c9fc64f030/holtrace/replay.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-value"><a href="#L23" title="horned_trace_file">horned_trace_file</a></li>
+<li class="k-value"><a href="#L34" title="horned_restored_check">horned_restored_check</a></li>
+<li class="k-value"><a href="#L89" title="horned_absent">horned_absent</a></li>
+<li class="k-value"><a href="#L89" title="horned_diff">horned_diff</a></li>
+<li class="k-value"><a href="#L89" title="horned_same">horned_same</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="../../hol-light/Multivariate/moretop.ml.html">Multivariate/moretop.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="101"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Replay a trace of the development through HOL Light's kernel, and check   *)</c>
+<c>(* the main theorems against their statements, written out here.  Run in the *)</c>
+<c>(* repository root in a session of the HOLTrace-installed HOL Light, WITHOUT *)</c>
+<c>(* HOLTRACE_SAVE; the trace file is $HORNED_TRACE.                           *)</c>
+<c>(*                                                                           *)</c>
+<c>(* The library is loaded normally first.  The replay then MATCHES every      *)</c>
+<c>(* constant of the trace that already exists in the session: the kernel      *)</c>
+<c>(* checks that the definition in the trace is alpha-equivalent to the        *)</c>
+<c>(* session's.  So the restored WILD_SPHERE_EXISTS, whose statement has only  *)</c>
+<c>(* constants of the library, is about exactly the library's notions.  The    *)</c>
+<c>(* constants of the development are created from the trace.                  *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="../../hol-light/Multivariate/moretop.ml.html"><g>"Multivariate/moretop.ml"</g></a>;;
+Printf.printf <g>"PRE_RESTORE cpu=%.0f axioms=%d\n%!"</g>
+  (Sys.time()) (List.length (<a s=1>axioms</a>()));;
+
+<c>(* previousthms = []: HOL Light binds a few names twice (for instance dist *)</c>
+<c>(* and the DIST_ lemmas in realax.ml and Multivariate/vectors.ml), so the  *)</c>
+<c>(* names are compared separately below.                                    *)</c>
+
+<k>let</k> <d s=2>horned_trace_file</d> =
+  <k>try</k> Sys.getenv <g>"HORNED_TRACE"</g> <k>with</k> Not_found -&gt; <g>"horned_sphere.50"</g>;;
+holtrace_restore_allownew [] <a s=2>horned_trace_file</a>;;
+Printf.printf <g>"RESTORED cpu=%.0f axioms=%d\n%!"</g>
+  (Sys.time()) (List.length (<a s=1>axioms</a>()));;
+
+<c>(* As in src/s1-standard.ml, arithmetic is real unless the types say       *)</c>
+<c>(* otherwise.                                                              *)</c>
+
+<a s=3>prioritize_real</a>();;
+
+<k>let</k> <d s=4>horned_restored_check</d> (name,stmt) =
+  <k>let</k> th = holtrace_restore_name2thm <a href="#L34">name</a> <k>in</k>
+  Printf.printf <g>"RESTORED_CHECK %s hyps=%d concl_as_stated=%b\n%!"</g>
+    <a href="#L34">name</a> (List.length (<a s=5>hyp</a> <a href="#L35">th</a>)) (<a s=6>aconv</a> (<a s=7>concl</a> <a href="#L35">th</a>) <a href="#L34">stmt</a>);;
+
+List.iter <a s=4>horned_restored_check</a>
+ [<g>"WILD_SPHERE_EXISTS"</g>,
+  <t>`<a s=8>?</a><v>S</v>:<a s=9>real</a>^3-&gt;bool.
+        <v>S</v> <a s=10>homeomorphic</a> <a s=11>sphere</a>(<a s=12>vec</a> 0:<a s=9>real</a>^3,<m c=0>&amp;</m>1) <a s=15>/\</a>
+        <a s=16>~</a><a s=17>simply_connected</a>(<a s=18>outside</a> <v>S</v>) <a s=15>/\</a>
+        <a s=16>~</a>(<a s=8>?</a><v>h</v> <v>h'</v>. <a s=19>homeomorphism</a> ((:<a s=9>real</a>^3),(:<a s=9>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=15>/\</a>
+                 <a s=20>IMAGE</a> <v>h</v> <v>S</v> = <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1))`</t>;
+  <g>"WILD_EMBEDDING_EXISTS"</g>,
+  <t>`<a s=8>?</a><v>f</v>:<a s=9>real</a>^3-&gt;<a s=9>real</a>^3.
+        <v>f</v> <a s=21>continuous_on</a> <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1) <a s=15>/\</a>
+        (<a s=22>!</a><v>x</v> <v>y</v>. <v>x</v> <a s=23>IN</a> <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1) <a s=15>/\</a> <v>y</v> <a s=23>IN</a> <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1) <a s=15>/\</a> <v>f</v> <v>x</v> = <v>f</v> <v>y</v>
+               <a s=24>==&gt;</a> <v>x</v> = <v>y</v>) <a s=15>/\</a>
+        <a s=16>~</a><a s=17>simply_connected</a>(<a s=18>outside</a>(<a s=20>IMAGE</a> <v>f</v> (<a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1)))) <a s=15>/\</a>
+        <a s=16>~</a>(<a s=8>?</a><v>h</v> <v>h'</v>. <a s=19>homeomorphism</a> ((:<a s=9>real</a>^3),(:<a s=9>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=15>/\</a>
+                 <a s=22>!</a><v>x</v>. <v>x</v> <a s=23>IN</a> <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1) <a s=24>==&gt;</a> <v>h</v>(<v>f</v> <v>x</v>) = <v>x</v>)`</t>;
+  <g>"THEOREM_5_12"</g>,
+  <t>`horned = sysphere exA (genP exs exP) <a s=15>/\</a>
+   horned <a s=10>homeomorphic</a> <a s=11>sphere</a>(<a s=12>vec</a> 0:<a s=9>real</a>^3,<m c=0>&amp;</m>1) <a s=15>/\</a>
+   <a s=16>~</a><a s=17>simply_connected</a>(<a s=18>outside</a> horned) <a s=15>/\</a>
+   <a s=16>~</a>(<a s=8>?</a><v>h</v> <v>h'</v>. <a s=19>homeomorphism</a> ((:<a s=9>real</a>^3),(:<a s=9>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=15>/\</a>
+            <a s=20>IMAGE</a> <v>h</v> horned = <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1))`</t>;
+  <g>"THEOREM_2_6"</g>,
+  <t>`<a s=22>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>gA</v> <v>g</v>.
+        system <v>A</v> <v>P</v> <v>C</v> <v>G</v> <a s=15>/\</a> coherent <v>A</v> <v>P</v> <v>C</v> <v>gA</v> <v>g</v>
+        <a s=24>==&gt;</a> (<a s=8>?</a><v>Finv</v>. <a s=19>homeomorphism</a> (stdM,sysphere <v>A</v> <v>P</v>) (paramF <v>G</v> <v>gA</v> <v>g</v>,<v>Finv</v>)) <a s=15>/\</a>
+            sysphere <v>A</v> <v>P</v> <a s=10>homeomorphic</a> <a s=11>sphere</a>(<a s=12>vec</a> 0:<a s=9>real</a>^3,<m c=0>&amp;</m>1) <a s=15>/\</a>
+            sysphere <v>A</v> <v>P</v> = sysS <v>A</v> <v>P</v> <a s=25>UNION</a> <a s=20>IMAGE</a> (paramF <v>G</v> <v>gA</v> <v>g</v>) stdK <a s=15>/\</a>
+            <a s=20>IMAGE</a> (paramF <v>G</v> <v>gA</v> <v>g</v>) stdK <a s=26>INTER</a> sysS <v>A</v> <v>P</v> = {}`</t>;
+  <g>"THEOREM_3_10"</g>,
+  <t>`<a s=22>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        hooked <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=24>==&gt;</a> <a s=16>~</a>nullhomotopic_in ((:<a s=9>real</a>^3) <a s=27>DIFF</a> sysphere <v>A</v> <v>P</v>) <v>gamma</v>`</t>;
+  <g>"THEOREM_3_11"</g>,
+  <t>`<a s=22>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        hooked <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v> <a s=15>/\</a>
+        <a s=16>~</a>(<a s=20>IMAGE</a> <v>gamma</v> circle <a s=26>INTER</a> <a s=18>outside</a>(<v>A</v> <a s=25>UNION</a> <v>G</v> []) = {})
+        <a s=24>==&gt;</a> <a s=16>~</a><a s=17>simply_connected</a>(<a s=18>outside</a>(sysphere <v>A</v> <v>P</v>))`</t>;
+  <g>"THEOREM_3_12"</g>,
+  <t>`<a s=22>!</a><v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        hooked <v>A</v> <v>P</v> <v>C</v> <v>G</v> <v>L</v> <v>D</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=24>==&gt;</a> <a s=16>~</a>(<a s=8>?</a><v>h</v> <v>h'</v>. <a s=19>homeomorphism</a> ((:<a s=9>real</a>^3),(:<a s=9>real</a>^3)) (<v>h</v>,<v>h'</v>) <a s=15>/\</a>
+                     <a s=20>IMAGE</a> <v>h</v> (sysphere <v>A</v> <v>P</v>) = <a s=11>sphere</a>(<a s=12>vec</a> 0,<m c=0>&amp;</m>1))`</t>;
+  <g>"THEOREM_4_3"</g>,
+  <t>`<a s=22>!</a><v>G</v> <v>L</v> <v>D</v> <v>C</v> <v>P</v> <v>A</v> <v>s</v> <v>s'</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>.
+        template <v>G</v> <v>L</v> <v>D</v> <v>C</v> <v>P</v> <v>A</v> <v>s</v> <v>s'</v> <v>a</v> <v>theta</v> <v>theta0</v> <v>gamma</v>
+        <a s=24>==&gt;</a> hooked <v>A</v> (genP <v>s</v> <v>P</v>) (genC <v>s</v> <v>C</v>) (genG <v>s</v> <v>G</v>) (genL <v>s</v> <v>L</v>) (genD <v>s</v> <v>D</v>)
+                   (gena <v>s'</v> <v>a</v>) (gentheta <v>s'</v> <v>theta</v>) <v>theta0</v> <v>gamma</v>`</t>;
+  <g>"THEOREM_5_11"</g>,
+  <t>`template exG exL exD exC exP exA exs exsinv exa extheta extheta0 exgamma`</t>];;
+
+<k>let</k> <d s=28>horned_same</d> = ref 0 <k>and</k> <d s=29>horned_diff</d> = ref [] <k>and</k> <d s=30>horned_absent</d> = ref 0;;
+List.iter (<k>fun</k> (n,<m c=1>th</m>) -&gt;
+    <k>match</k> (<k>try</k> Some (holtrace_restore_name2thm n) <k>with</k> _ -&gt; None) <k>with</k>
+    | None -&gt; incr <a s=30>horned_absent</a>
+    | Some th' -&gt; <k>if</k> <a s=44>equals_thm</a> <m c=1>th</m> th' <k>then</k> incr <a s=28>horned_same</a>
+                  <k>else</k> <a s=29>horned_diff</a> := n :: !<a s=29>horned_diff</a>) !<a s=45>theorems</a>;;
+Printf.printf <g>"NAME_COMPARE same=%d different=%d absent=%d\n%!"</g>
+  !<a s=28>horned_same</a> (List.length !<a s=29>horned_diff</a>) !<a s=30>horned_absent</a>;;
+List.iter (<k>fun</k> n -&gt; Printf.printf <g>"NAME_DIFFERENT %s\n"</g> n) !<a s=29>horned_diff</a>;;
+List.iter
+  (<k>fun</k> <m c=1>th</m> -&gt; print_string (<g>"AXIOM "</g> ^ <a s=46>string_of_term</a> (<a s=7>concl</a> <m c=1>th</m>) ^ <g>"\n"</g>))
+  (<a s=1>axioms</a>());;
+print_string <g>"REPLAY_DONE\n"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[65,"../../hol-light/hol_loader.ml.html"],[57,"../../hol-light/fusion.ml.html"],[4,""],[90,"../../hol-light/realax.ml.html"],[45,"../../hol-light/bool.ml.html"],[24,"../../hol-light/Multivariate/complex_algebra.ml.html"],[39,"../../hol-light/Multivariate/topology.ml.html"],[41,"../../hol-light/Multivariate/vectors.ml.html"],[70,"../../hol-light/int.ml.html"],[36,"../../hol-light/Multivariate/paths.ml.html"],[93,"../../hol-light/sets.ml.html"],[72,"../../hol-light/iterate.ml.html"],[40,"../../hol-light/Multivariate/transcendentals.ml.html"],[21,"../../hol-light/Library/products.ml.html"],[16,"../../hol-light/Library/grouptheory.ml.html"],[59,"../../hol-light/help.ml.html"],[86,"../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,573,63],[2,23,0],[3,1757,225],[2,34,1],[1,490,51],[1,669,73],[1,492,52],[4,326,71],[5,1556,379],[6,15833,2550],[6,449,2521],[7,87,1241],[8,87,568],[3,397,242],[4,98,68],[4,429,74],[9,19005,1089],[9,15178,1086],[6,15826,2549],[10,145,698],[6,6521,2543],[4,244,70],[10,39,680],[4,159,69],[10,91,686],[10,97,688],[10,103,690],[2,89,2],[2,89,3],[2,89,4],[11,1992,204],[11,2849,315],[12,2525,311],[12,2533,312],[5,2065,329],[7,1786,248],[7,10490,1214],[6,24230,1971],[6,25162,2035],[13,352,46],[13,667,97],[13,1071,155],[14,1177,141],[1,680,74],[15,92,2],[16,749,71]];window.HOLDOC_SETS=[[13,14],[31,32,33,34,35,36,37,38,39,40,41,42,43]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

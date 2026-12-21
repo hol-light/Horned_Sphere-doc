@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>make.ml — Horned_Sphere</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">Horned_Sphere</a>
+<span class="path">make.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Horned_Sphere/blob/9fde3bbf78c07a9117f415aabe7751c9fc64f030/make.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../hol-light/Multivariate/moretop.ml.html">Multivariate/moretop.ml</a></li><li><a href="src/s1-standard.ml.html">src/s1-standard.ml</a></li><li><a href="src/s2-systems.ml.html">src/s2-systems.ml</a></li><li><a href="src/s3-hooked.ml.html">src/s3-hooked.ml</a></li><li><a href="src/s4-templates.ml.html">src/s4-templates.ml</a></li><li><a href="src/s5-example.ml.html">src/s5-example.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="audit/make.ml.html">audit/make.ml</a></li><li><a href="check.ml.html">check.ml</a></li><li><a href="holtrace/trace.ml.html">holtrace/trace.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="22"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Horned_Sphere: Alexander's horned sphere in HOL Light.                    *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Start HOL Light in the root directory of this repository, then            *)</c>
+<c>(*   loadt "make.ml";;      (loads the development)                          *)</c>
+<c>(*   loadt "check.ml";;     (loads it and prints the main results)           *)</c>
+<c>(* See README.md.                                                            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* Prerequisite from the HOL Light library: Multivariate up to moretop.ml.  *)</c>
+
+<a s=0>needs</a> <a href="../hol-light/Multivariate/moretop.ml.html"><g>"Multivariate/moretop.ml"</g></a>;;
+
+<c>(* The development: one file for each section of the blueprint               *)</c>
+<c>(* doc/blueprint.pdf, in dependency order.  Each file also loads the one     *)</c>
+<c>(* before it with needs, so this list only makes the order explicit.         *)</c>
+
+<a s=0>needs</a> <a href="src/s1-standard.ml.html"><g>"src/s1-standard.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/s2-systems.ml.html"><g>"src/s2-systems.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/s3-hooked.ml.html"><g>"src/s3-hooked.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/s4-templates.ml.html"><g>"src/s4-templates.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/s5-example.ml.html"><g>"src/s5-example.ml"</g></a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[65,"../hol-light/hol_loader.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12]];window.HOLDOC_SETS=[];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

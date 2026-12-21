@@ -1,0 +1,1 @@
+HOLDOC.shard("io",[["iota","iota","definition","src/src/s1-standard.ml.html#L2612","src/s1-standard.ml"],["iota","iota","constant","src/src/s1-standard.ml.html#L2613","src/s1-standard.ml"],["IOTA_PMAP","IOTA_PMAP","theorem","src/src/s2-systems.ml.html#L393","src/s2-systems.ml"]]);

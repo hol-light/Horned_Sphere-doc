@@ -1,0 +1,1 @@
+HOLDOC.defs(4,[["value","horned_trace_file","","holtrace/replay.ml:23"],["value","horned_restored_check","","holtrace/replay.ml:34"],["value","horned_same","","holtrace/replay.ml:89"],["value","horned_diff","","holtrace/replay.ml:89"],["value","horned_absent","","holtrace/replay.ml:89"]]);

@@ -1,0 +1,1 @@
+HOLDOC.shard("ds",[["ds","ds","value","src/audit/check.ml.html#L60","audit/check.ml"],["ds","ds","value","src/audit/check.ml.html#L75","audit/check.ml"],["ds","ds","value","src/audit/check.ml.html#L79","audit/check.ml"],["DSUM_BOUND","DSUM_BOUND","theorem","hol-light/Multivariate/integration.ml.html#L3487","HOL Light: Multivariate/integration.ml"]]);
